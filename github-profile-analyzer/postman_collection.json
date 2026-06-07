@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "GitHub Profile Analyzer API",
+    "_postman_id": "github-analyzer-collection",
+    "description": "All endpoints for the GitHub Profile Analyzer project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/",
+        "description": "Check if the API is running"
+      }
+    },
+    {
+      "name": "Analyze Profile - torvalds",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/analyze/torvalds",
+        "description": "Analyze Linus Torvalds GitHub profile and save to DB"
+      }
+    },
+    {
+      "name": "Analyze Profile - gaearon",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/analyze/gaearon",
+        "description": "Analyze Dan Abramov (React) GitHub profile"
+      }
+    },
+    {
+      "name": "Analyze Profile - (your username)",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/analyze/your-github-username",
+        "description": "Replace 'your-github-username' with any GitHub username"
+      }
+    },
+    {
+      "name": "Get All Profiles",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/profiles",
+        "description": "Retrieve all stored analyzed profiles"
+      }
+    },
+    {
+      "name": "Get Single Profile - torvalds",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/profiles/torvalds",
+        "description": "Get stored data for a specific username"
+      }
+    },
+    {
+      "name": "Compare Two Profiles",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/compare/torvalds/gaearon",
+        "description": "Compare two analyzed profiles side by side"
+      }
+    },
+    {
+      "name": "Delete Profile",
+      "request": {
+        "method": "DELETE",
+        "url": "{{BASE_URL}}/api/profiles/torvalds",
+        "description": "Delete a profile from the database"
+      }
+    }
+  ]
+}
